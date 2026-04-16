@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>루나스 가든 | 정서적 밀도를 채우는 프리미엄 하우스 웨딩</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- 고품격 Noto Serif KR과 가독성 최강 Pretendard 조합 -->
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600&family=Noto+Serif+KR:wght@200;300;400;500;700&family=Pretendard:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --color-sage: #8ba888;
+            --color-sage-dark: #5a6e58;
+            --color-midnight: #232d22;
+            --color-cream: #fffaf1;
+            --color-gold: #b58d3e; 
+            --color-gold-bright: #e4c17d;
+            --color-charcoal: #2c3e50;
+            --color-text-main: #334155; 
+        }
+
+        body { 
+            font-family: 'Pretendard', sans-serif; 
+            -webkit-font-smoothing: antialiased;
+            letter-spacing: -0.02em;
+            color: var(--color-text-main);
+            background-color: #fff;
+        }
+
+        /* 수직 라인 시스템 */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: linear-gradient(90deg, rgba(181, 141, 62, 0.04) 1px, transparent 1px);
+            background-size: calc(100% / 4) 100%;
+            pointer-events: none;
+            z-index: 50;
+        }
+
+        h1, h2, h3, h4, .font-serif { font-family: 'Noto Serif KR', serif; }
+        .en-serif { font-family: 'Cormorant Garamond', serif; letter-spacing: 0.05em; }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 1s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .premium-shadow { box-shadow: 0 20px 60px rgba(0,0,0,0.05); }
+        .hero-gradient { background: linear-gradient(to bottom, rgba(0,0,0,0.5) 0%, rgba(0,0,0,0.2) 50%, rgba(0,0,0,0.6) 100%); }
+
+        /* 메인 슬로건 가독성 특화 스타일 */
+        .hero-title {
+            line-height: 1.45; /* 요청하신 10% 상향 조정 */
+            letter-spacing: 0.02em;
+            text-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        nav.scrolled {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(20px);
+            height: 80px;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.02);
+        }
+
+        nav.scrolled #nav-inquiry-btn {
+            background-color: var(--color-sage-dark) !important;
+            color: white !important;
+            box-shadow: 0 4px 15px rgba(90, 110, 88, 0.2);
+        }
+
+        .fab-main {
+            width: 65px; height: 65px; background: var(--color-charcoal); color: white; border-radius: 20px;
+            display: flex; align-items: center; justify-content: center; box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            transition: all 0.3s ease; cursor: pointer;
+        }
+        .fab-main:hover { transform: translateY(-5px); background: var(--color-sage-dark); }
+
+        .gold-tag {
+            display: inline-block; background: rgba(181, 141, 62, 0.08); color: var(--color-gold);
+            padding: 4px 14px; border-radius: 4px; font-size: 11px; font-weight: 700; letter-spacing: 0.05em;
+        }
+
+        .benefit-badge {
+            background: #fff;
+            border: 1px solid rgba(181, 141, 62, 0.2);
+            padding: 12px 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(181, 141, 62, 0.05);
+            transition: all 0.3s ease;
+        }
+        .benefit-badge:hover {
+            border-color: var(--color-gold);
+            transform: translateY(-3px);
+        }
+
+        .eternity-bg {
+            background: linear-gradient(135deg, #1a2419 0%, #2c3e2b 100%);
+            position: relative;
+            overflow: hidden;
+        }
+    </style>
+</head>
+<body class="overflow-x-hidden">
+
+    <!-- 플로팅 상담 버튼 -->
+    <div class="fixed bottom-8 right-8 z-[200] hidden md:block">
+        <a href="tel:02-XXX-XXXX" class="fab-main group">
+            <div class="text-center">
+                <i class="fa-solid fa-phone-volume text-xl mb-1 block"></i>
+                <span class="text-[10px] font-bold uppercase tracking-tight text-white">상담신청</span>
+            </div>
+        </a>
+    </div>
+
+    <!-- Navigation -->
+    <nav id="main-nav" class="fixed top-0 w-full z-[100] transition-all duration-500 h-24 flex items-center">
+        <div class="max-w-7xl mx-auto px-8 w-full flex items-center justify-between relative z-10">
+            <a href="#" class="en-serif text-3xl font-semibold text-charcoal tracking-tighter">Luna's Garden</a>
+            <div class="hidden lg:flex space-x-12 text-[11px] font-bold tracking-[0.2em] text-slate-500 uppercase">
+                <a href="#about" class="hover:text-sage transition-colors">Story</a>
+                <a href="#gourmet" class="hover:text-sage transition-colors">Dining</a>
+                <a href="#packages" class="hover:text-sage transition-colors">Plan & Price</a>
+                <a href="#parking" class="hover:text-sage transition-colors">Location</a>
+            </div>
+            <a href="#contact" id="nav-inquiry-btn" class="hidden sm:inline-flex items-center gap-2 bg-charcoal text-white px-7 py-3 rounded-full text-[11px] font-bold tracking-widest uppercase hover:bg-sage-dark transition-all duration-300">
+                <i class="fa-solid fa-calendar-check text-[10px]"></i> Inquiry
+            </a>
+            <button class="lg:hidden text-charcoal text-2xl"><i class="fa-solid fa-bars-staggered"></i></button>
+        </div>
+    </nav>
+
+    <!-- Hero Section: 슬로건 가독성 및 세련미 강화 -->
+    <section class="relative h-screen flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <img src="https://lh3.googleusercontent.com/d/1rVLJGqdHw4h0vgnXxQOaUiRT_5QJQE81" alt="루나스 가든 메인" class="w-full h-full object-cover scale-110 motion-safe:animate-[pulse_20s_infinite]">
+            <div class="absolute inset-0 hero-gradient"></div>
+        </div>
+        <div class="relative z-10 flex flex-col items-center text-center px-6">
+            <div class="w-px h-16 bg-gold-bright/40 mb-10 reveal"></div>
+            <span class="en-serif text-white/90 text-sm md:text-base mb-6 block italic tracking-[0.5em] reveal uppercase">Premium House Wedding</span>
+            <!-- h1 스타일 대폭 수정: 가독성 및 세련미 확보 -->
+            <h1 class="text-white text-4xl md:text-7xl font-light mb-10 hero-title reveal break-keep">
+                물리적 거리를 넘어<br>
+                <span class="italic font-extralight opacity-80">정서적 밀도를 채우는</span><br>
+                180분의 기록
+            </h1>
+            <p class="text-white/70 text-base md:text-lg mb-14 max-w-xl mx-auto font-light tracking-[0.1em] leading-relaxed reveal" style="transition-delay: 0.2s;">
+                단순히 머무는 공간이 아닌, 두 사람의 깊은 서사가<br>하객들의 마음속에 각인되는 고결한 시간입니다.
+            </p>
+            <div class="reveal" style="transition-delay: 0.4s;">
+                <a href="#packages" class="inline-flex items-center gap-3 bg-white text-charcoal px-12 py-4 rounded-full text-[12px] font-bold tracking-widest uppercase hover:bg-gold hover:text-white transition-all shadow-2xl">
+                    Explore Our Wedding <i class="fa-solid fa-arrow-right-long"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 핵심 자산 (Trust Asset) -->
+    <section class="py-24 bg-white relative z-10 border-b border-slate-50">
+        <div class="max-w-6xl mx-auto px-8">
+            <div class="grid md:grid-cols-3 gap-12 text-center">
+                <div class="reveal">
+                    <div class="text-gold text-4xl mb-6"><i class="fa-solid fa-utensils"></i></div>
+                    <h4 class="text-lg font-bold mb-3 text-charcoal">30년 전통의 미식 가치</h4>
+                    <p class="text-slate-500 text-sm leading-relaxed">하누소 본사 조리팀이 직영하여<br>한결같은 명품 혼례정찬을 대접합니다.</p>
+                </div>
+                <div class="reveal" style="transition-delay: 0.1s;">
+                    <div class="text-gold text-4xl mb-6"><i class="fa-solid fa-clock-rotate-left"></i></div>
+                    <h4 class="text-lg font-bold mb-3 text-charcoal">180분 단독 대관 시스템</h4>
+                    <p class="text-slate-500 text-sm leading-relaxed">쫓기지 않는 여유로움 속에서<br>축제 같은 하우스 웨딩이 실현됩니다.</p>
+                </div>
+                <div class="reveal" style="transition-delay: 0.2s;">
+                    <div class="text-gold text-4xl mb-6"><i class="fa-solid fa-square-parking"></i></div>
+                    <h4 class="text-lg font-bold mb-3 text-charcoal">300대 전용 주차 인프라</h4>
+                    <p class="text-slate-500 text-sm leading-relaxed">주차난 없는 하우스 웨딩 베뉴,<br>하객들을 위한 가장 큰 배려입니다.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 미식 섹션 -->
+    <section id="gourmet" class="py-32 bg-[#fafaf8] overflow-hidden relative z-10">
+        <div class="max-w-7xl mx-auto px-8">
+            <div class="flex flex-col lg:flex-row items-center gap-20">
+                <div class="lg:w-5/12 reveal">
+                    <div class="overflow-hidden rounded-[40px] shadow-2xl aspect-[4/5]">
+                        <img src="https://lh3.googleusercontent.com/d/1fXOf_W7AaAwv-sqdCQP0-w2R-K6GUz2g" alt="하누소 갈비탕" class="w-full h-full object-cover transition-transform duration-1000 hover:scale-105">
+                    </div>
+                </div>
+                <div class="lg:w-7/12 reveal">
+                    <span class="en-serif text-gold text-lg mb-4 block italic tracking-widest uppercase">Gourmet Heritage</span>
+                    <h2 class="text-4xl md:text-5xl font-bold mb-8 text-charcoal leading-tight">30년 전통 하누소의 고집,<br>식사 이상의 예우를 담다</h2>
+                    <p class="text-slate-600 text-lg mb-10 leading-relaxed font-light break-keep">
+                        대한민국의 입맛을 지켜온 '하누소'의 정성이 루나스 가든에서 고스란히 재현됩니다. 본사 직영 조리팀의 손길로 하객들에게 가장 깊은 인상을 남기세요.
+                    </p>
+                    
+                    <div class="bg-white p-10 rounded-[40px] premium-shadow border border-slate-100">
+                        <div class="grid sm:grid-cols-2 gap-10">
+                            <div>
+                                <h4 class="text-gold text-lg tracking-tight font-bold mb-5 flex items-center gap-2">
+                                    <span class="w-4 h-px bg-gold/30"></span> 혼례정찬 구성
+                                </h4>
+                                <p class="text-slate-700 text-base leading-loose font-light">
+                                    <span class="text-charcoal font-semibold">활어회 3종</span>, 민물장어 구이, 순살게장, 3색 수제전, 보쌈김치와 수육, 한우 장조림, 시그니처 함박 스테이크 외
+                                </p>
+                            </div>
+                            <div class="sm:border-l border-slate-100 sm:pl-10">
+                                <h4 class="text-gold text-lg tracking-tight font-bold mb-5 flex items-center gap-2">
+                                    <span class="w-4 h-px bg-gold/30"></span> 식사 및 후식
+                                </h4>
+                                <p class="text-xl font-semibold text-charcoal mb-4">명품 갈비탕 반상</p>
+                                <p class="text-base text-slate-400 font-light italic">일품떡 · 수제 양갱 · 수정과</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 패키지 가이드 섹션 -->
+    <section id="packages" class="py-32 bg-white relative z-10">
+        <div class="max-w-7xl mx-auto px-8 text-center mb-24 reveal">
+            <span class="en-serif text-sage text-xl mb-4 block italic">Wedding Plan & Price</span>
+            <h2 class="text-4xl md:text-5xl font-bold text-charcoal">시그니처 패키지 가이드</h2>
+            <div class="w-12 h-1 bg-gold/40 mx-auto mt-8"></div>
+        </div>
+        
+        <div class="max-w-7xl mx-auto px-8 grid lg:grid-cols-2 gap-10">
+            <!-- Wedding 100 -->
+            <div class="bg-[#fafaf9] p-16 rounded-[60px] premium-shadow hover-lift reveal relative text-center border border-slate-100">
+                <div class="mb-8"><span class="gold-tag">추가 비용 0원 · 정찰제 운영</span></div>
+                <h3 class="en-serif text-4xl mb-6 text-charcoal">Wedding 100</h3>
+                <p class="text-slate-500 text-sm mb-12 italic break-keep px-4 leading-relaxed">꼭 필요한 프리미엄만을 엄선한 프라이빗 웨딩,<br>100명의 하객을 위한 고귀한 초대입니다.</p>
+                <div class="mb-2">
+                    <span class="en-serif text-sage text-5xl md:text-6xl font-semibold tracking-tighter">13,000,000</span>
+                    <span class="text-xs font-bold text-slate-300 ml-1 uppercase">KRW</span>
+                </div>
+                <p class="text-[10px] text-slate-400 mb-14 tracking-widest uppercase font-medium">VAT 별도 · 10% 할인 프로모션중</p>
+                <a href="#contact" class="inline-flex items-center justify-center gap-3 bg-[#2c3e50] text-white px-16 py-5 rounded-2xl text-[12px] font-bold tracking-[0.2em] uppercase hover:bg-sage transition-all shadow-lg w-full sm:w-auto">
+                    Detail Inquire <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                </a>
+            </div>
+            <!-- Wedding 150 -->
+            <div class="bg-white p-16 rounded-[60px] premium-shadow hover-lift reveal relative text-center border-2 border-sage">
+                <div class="absolute -top-5 left-1/2 -translate-x-1/2 bg-[#2c3e50] text-white px-8 py-2.5 rounded-full text-[11px] font-bold tracking-widest uppercase shadow-xl">The Best Choice</div>
+                <div class="mb-8 mt-4"><span class="gold-tag">추가 비용 0원 · 정찰제 운영</span></div>
+                <h3 class="en-serif text-4xl mb-6 text-charcoal">Wedding 150</h3>
+                <p class="text-slate-500 text-sm mb-12 italic break-keep px-4 leading-relaxed">품격 있는 연출과 트렌디한 혜택의 시그니처 셀렉션,<br>150명의 하객과 함께하는 성대한 가든 만찬입니다.</p>
+                <div class="mb-2">
+                    <span class="en-serif text-sage text-5xl md:text-6xl font-semibold tracking-tighter">18,000,000</span>
+                    <span class="text-xs font-bold text-slate-300 ml-1 uppercase">KRW</span>
+                </div>
+                <p class="text-[10px] text-slate-400 mb-14 tracking-widest uppercase font-medium">VAT 별도 · 10% 할인 프로모션중</p>
+                <a href="#contact" class="inline-flex items-center justify-center gap-3 bg-[#2c3e50] text-white px-16 py-5 rounded-2xl text-[12px] font-bold tracking-[0.2em] uppercase hover:bg-sage transition-all shadow-lg w-full sm:w-auto">
+                    Reservation <i class="fa-solid fa-calendar-check text-[10px]"></i>
+                </a>
+            </div>
+        </div>
+
+        <!-- Inclusions -->
+        <div class="max-w-7xl mx-auto px-8 mt-24">
+            <div class="bg-[#f3f4f1] p-12 md:p-20 rounded-[60px] reveal border border-slate-100">
+                <div class="grid lg:grid-cols-3 gap-16">
+                    <div class="lg:col-span-1">
+                        <h3 class="text-3xl md:text-5xl font-bold text-charcoal italic mb-6">What's<br>Included.</h3>
+                        <p class="text-slate-500 text-sm leading-relaxed mb-12 font-light">
+                            루나스 가든의 패키지에는<br>성공적인 예식을 위한 필수 항목들이<br>이미 모두 포함되어 있습니다.
+                        </p>
+                        <div class="p-8 bg-white rounded-3xl premium-shadow">
+                            <span class="text-[10px] font-bold text-gold uppercase tracking-widest mb-2 block">인원 추가 (Extra)</span>
+                            <p class="text-xl font-semibold text-charcoal mb-2">1인 85,000원</p>
+                            <p class="text-xs text-slate-400 italic">(답례품 대체)</p>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-2 grid sm:grid-cols-2 gap-y-12 gap-x-12">
+                        <div class="space-y-4">
+                            <h4 class="text-lg font-bold text-charcoal flex items-center gap-3"><i class="fa-solid fa-check text-gold"></i> 공간 및 식사</h4>
+                            <ul class="text-slate-600 text-sm space-y-3 font-light">
+                                <li>• 웨딩홀 및 연회장 180분 단독 사용</li>
+                                <li>• 하누소 시그니처 혼례정찬 풀코스</li>
+                            </ul>
+                        </div>
+                        <div class="space-y-4">
+                            <h4 class="text-lg font-bold text-charcoal flex items-center gap-3"><i class="fa-solid fa-check text-gold"></i> 아트 연출</h4>
+                            <ul class="text-slate-600 text-sm space-y-3 font-light">
+                                <li>• 전속 플로리스트 커스텀 생화 장식 일체</li>
+                                <li>• 본식 고화질 스냅 및 식전 영상 연출</li>
+                            </ul>
+                        </div>
+                        <div class="sm:col-span-2 pt-8 border-t border-slate-200">
+                            <h4 class="text-lg font-bold text-charcoal mb-6 flex items-center gap-3"><i class="fa-solid fa-check text-gold"></i> 프리미엄 컨시어지</h4>
+                            <div class="grid sm:grid-cols-2 gap-x-12 gap-y-3 text-slate-600 text-sm font-light">
+                                <p>• 혼주 전용 밀착 케어 및 동선 가이드</p>
+                                <p>• 조명 / 영상 / 음향 통합 디렉팅</p>
+                                <p>• <span class="text-charcoal font-bold underline decoration-gold/30">VIP(40인) 맞춤 네임택 서비스</span></p>
+                                <p>• 플라워 샤워 및 혼구용품 일체 제공</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reservation & Benefits -->
+    <section id="reservation" class="py-32 bg-white">
+        <div class="max-w-7xl mx-auto px-8">
+            <div class="bg-[#f8f9fa] rounded-[60px] p-12 md:p-24 relative overflow-hidden border border-slate-200 reveal">
+                <div class="relative z-10 flex flex-col lg:flex-row gap-20 items-center">
+                    <div class="lg:w-1/2">
+                        <span class="en-serif text-gold text-lg mb-4 block italic tracking-widest uppercase">Reservation</span>
+                        <h2 class="text-2xl md:text-3xl font-bold mb-12 text-charcoal whitespace-nowrap">당일 계약 고객 특별 혜택</h2>
+                        
+                        <div class="space-y-12">
+                            <div class="flex flex-wrap gap-4 text-charcoal font-bold">
+                                <div class="benefit-badge flex items-center gap-3">
+                                    <i class="fa-solid fa-envelope-open-text text-gold"></i> 종이 청첩장
+                                </div>
+                                <div class="benefit-badge flex items-center gap-3">
+                                    <i class="fa-solid fa-mobile-screen-button text-gold"></i> 모바일 청첩장
+                                </div>
+                                <div class="benefit-badge flex items-center gap-3">
+                                    <i class="fa-solid fa-image text-gold"></i> 액자 서비스
+                                </div>
+                            </div>
+                            <p class="text-slate-500 text-sm italic font-light -mt-8">※ 방문 상담 후 당일 계약 시 제공되는 루나스 가든의 진심입니다.</p>
+
+                            <div class="pt-10 border-t border-slate-200">
+                                <span class="text-slate-400 text-[10px] tracking-[0.3em] uppercase font-bold mb-4 block">Reservation Fee</span>
+                                <p class="text-4xl md:text-6xl font-bold text-charcoal">3,000,000 <span class="text-base font-light text-slate-300 uppercase italic">KRW</span></p>
+                                <p class="text-slate-400 text-xs mt-6">* 계약금 납입 시 즉시 현금영수증이 발행됩니다.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="lg:w-1/2 w-full">
+                        <div class="bg-white p-10 rounded-[40px] premium-shadow border border-slate-100">
+                            <h4 class="text-xl font-bold mb-6 text-charcoal flex items-center gap-3">
+                                <i class="fa-solid fa-shield-check text-gold"></i> 투명한 정산 원칙
+                            </h4>
+                            <p class="text-slate-600 text-[15px] font-light leading-loose mb-10">
+                                루나스 가든은 부가세 별도 정찰제 운영을 원칙으로 하여 고객님의 신뢰를 최우선으로 합니다. <span class="text-charcoal font-medium">가격은 온라인에 투명하게 공개되었으며, 이름모를 추가비용은 없습니다.</span> 모든 정산은 예식 종료 후 현장 정산팀의 안내에 따라 투명하게 진행되며, 신용카드 및 현금 결제 모두 가능합니다.
+                            </p>
+                            <a href="tel:02-XXX-XXXX" class="flex items-center justify-between group bg-[#2c3e50] text-white px-10 py-5 rounded-2xl transition-all hover:bg-sage-dark">
+                                <span class="text-[12px] font-bold tracking-[0.2em] uppercase text-white">Contact Wedding Advisor</span>
+                                <i class="fa-solid fa-phone-volume text-sm text-white"></i>
+                            </a>
+                        </div>
+                        <p class="text-center mt-8 text-xs text-sage-dark font-medium italic opacity-70">※ 선착순 100팀 한정: 총행사비 10% 파격 할인 혜택</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Location -->
+    <section id="parking" class="py-32 bg-white overflow-hidden relative z-10">
+        <div class="max-w-7xl mx-auto px-8">
+            <div class="grid lg:grid-cols-2 gap-20 items-center">
+                <div class="reveal">
+                    <span class="en-serif text-sage text-xl mb-6 block italic uppercase tracking-widest">Accessibility</span>
+                    <h2 class="text-2xl md:text-4xl font-bold mb-14 text-charcoal leading-tight whitespace-nowrap">지하철에서 5분, 주차는 300대.</h2>
+                    <div class="space-y-12">
+                        <div class="flex items-start group">
+                            <div class="text-gold text-3xl mr-8 mt-1"><i class="fa-solid fa-train-subway"></i></div>
+                            <div>
+                                <h4 class="text-xl font-bold mb-3 text-charcoal">창동역 랜드마크 입지</h4>
+                                <p class="text-slate-500 font-light text-sm leading-relaxed">1·4호선 창동역 1번 출구 도보 5분 거리.<br>하누소 본점 빌딩이 하객들의 길잡이가 됩니다.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start group">
+                            <div class="text-gold text-3xl mr-8 mt-1"><i class="fa-solid fa-car-side"></i></div>
+                            <div>
+                                <h4 class="text-xl font-bold mb-3 text-charcoal">스트레스 없는 300대 주차</h4>
+                                <p class="text-slate-500 font-bold text-xl mb-2">동시 주차 300대 전용 공간</p>
+                                <p class="text-slate-400 font-light text-sm leading-relaxed">하객 전원 시간 제한 없는 무료 주차를 약속합니다.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-16 pt-10 border-t border-slate-100 flex items-center gap-4">
+                        <i class="fa-solid fa-location-dot text-gold"></i>
+                        <p class="text-slate-500 text-sm font-light italic">서울 도봉구 노해로 327 (창동, 하누소 빌딩)</p>
+                    </div>
+                </div>
+                <div class="w-full h-[500px] overflow-hidden rounded-[80px] shadow-2xl border-[12px] border-[#f8f9fa] reveal" style="transition-delay: 0.2s;">
+                    <iframe width="100%" height="100%" style="border:0;" loading="lazy" allowfullscreen src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3160.187310574347!2d127.04633787680456!3d37.65306631934371!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x357cb90f38b2591b%3A0xc3c9f2894548483b!2z7ZWY64mE7IaM!5e0!3m2!1sko!2skr!4v1712710000000!5m2!1sko!2skr"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Closing Section -->
+    <section id="contact" class="py-52 eternity-bg text-white text-center relative overflow-hidden">
+        <div class="absolute inset-0 bg-black/60 z-0"></div>
+        <div class="absolute -top-20 -left-20 w-80 h-80 bg-sage opacity-20 rounded-full blur-[80px]"></div>
+        
+        <div class="max-w-4xl mx-auto px-10 relative z-10 reveal">
+            <h2 class="en-serif text-6xl md:text-8xl mb-12 font-light italic tracking-tight eternity-title">Your Eternity.</h2>
+            <p class="text-xl md:text-3xl mb-24 text-white font-light tracking-[0.2em] italic leading-relaxed">
+                가장 정직하고 정서적으로 충만한 시작,<br>
+                <span class="text-gold-bright font-normal">루나스 가든</span>에서 당신의 기록이 시작됩니다.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-8 justify-center items-center">
+                <a href="tel:02-XXX-XXXX" class="w-full sm:w-auto bg-white text-[#1a202c] px-24 py-8 rounded-full text-[13px] font-bold tracking-[0.3em] uppercase shadow-[0_20px_60px_rgba(0,0,0,0.5)] hover:scale-105 hover:bg-gold-bright hover:text-white transition-all duration-500 flex items-center justify-center gap-3">
+                    <i class="fa-solid fa-phone-volume"></i> Call Advisor
+                </a>
+                <a href="#" class="w-full sm:w-auto border-2 border-white/40 text-white px-24 py-8 rounded-full text-[13px] font-bold tracking-[0.3em] uppercase hover:bg-white/10 hover:border-white transition-all duration-500 flex items-center justify-center gap-3">
+                    <i class="fa-solid fa-calendar-check text-gold-bright"></i> Application
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-20 bg-white text-charcoal px-10 relative z-10 border-t border-slate-100">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-start">
+            <div class="mb-20 md:mb-0 space-y-10 text-left">
+                <p class="en-serif text-gold text-4xl tracking-tighter italic">Luna's Garden</p>
+                <div class="space-y-3 text-[11px] tracking-[0.4em] text-slate-500 uppercase leading-relaxed font-semibold">
+                    <p>Hanuso Corp. | Daon Convention Service</p>
+                    <p>327 Nohae-ro, Dobong-gu, Seoul, Korea</p>
+                    <p>© 2026 Luna's Garden. All rights reserved.</p>
+                </div>
+            </div>
+            <div class="flex gap-14 text-slate-400 en-serif text-lg italic uppercase tracking-widest font-light">
+                <a href="#" class="hover:text-gold transition-colors">Instagram</a>
+                <a href="#" class="hover:text-gold transition-colors">Catalog</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const observerOptions = { threshold: 0.15 };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('main-nav');
+            if (window.scrollY > 80) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+    </script>
+</body>
+</html>
